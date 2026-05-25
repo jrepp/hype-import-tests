@@ -23,11 +23,30 @@ stack conversion.
 
 ## Expected Use
 
+Extract the canaries into a parallel local tree:
+
+```bash
+scripts/extract-canaries.sh --clean
+```
+
+This creates `uncompressed/` with the same category and archive basename layout
+as `canaries/`. For example, `canaries/games/squirt.hqx` extracts under
+`uncompressed/games/squirt/`.
+
+The script writes native macOS resource forks by default so importer scans only
+see likely stack data files. To preserve resource forks as visible `.rsrc`
+sidecars, run:
+
+```bash
+scripts/extract-canaries.sh --clean --forks visible
+```
+
 From the Hype checkout:
 
 ```bash
 swift build --product hypetalk
 .build/arm64-apple-macosx/debug/hypetalk --import-corpus /path/to/hype-import-tests/canaries
+.build/arm64-apple-macosx/debug/hypetalk --import-corpus /path/to/hype-import-tests/uncompressed
 ```
 
 For a single archive or extracted stack candidate:
@@ -45,6 +64,7 @@ status  cards  backgrounds  parts  images  imageBytes  scripts  width  height  s
 ## Notes
 
 - These are import fixtures, not converted `.hype` documents.
+- Extraction requires `unar`; install it with `brew install unar`.
 - Some archive members may be non-stack support files; a robust test runner
   should report those as skipped or failed candidates without failing the whole
   corpus run.
