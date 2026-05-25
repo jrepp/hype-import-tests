@@ -47,12 +47,14 @@ From the Hype checkout:
 swift build --product hypetalk
 .build/arm64-apple-macosx/debug/hypetalk --import-corpus /path/to/hype-import-tests/canaries
 .build/arm64-apple-macosx/debug/hypetalk --import-corpus /path/to/hype-import-tests/uncompressed
+.build/arm64-apple-macosx/debug/hypetalk --import-corpus /path/to/hype-import-tests/canaries --output-dir /path/to/hype-import-tests/import-runs/latest
 ```
 
 For a single archive or extracted stack candidate:
 
 ```bash
 .build/arm64-apple-macosx/debug/hypetalk --import-hypercard /path/to/stack
+.build/arm64-apple-macosx/debug/hypetalk --import-hypercard /path/to/stack --output /path/to/stack-imported.hype
 ```
 
 The corpus command emits tab-separated import metrics:
