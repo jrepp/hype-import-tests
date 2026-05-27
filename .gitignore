@@ -3,3 +3,5 @@
 *.hype/
 import-runs/
 uncompressed/
+roms/**/*.ROM
+roms/**/*.rom

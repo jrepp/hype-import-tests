@@ -21,6 +21,21 @@ stack conversion.
 | `canaries/collaboration/CCVSF.sit` | `DOCUMENTS`, `CHRONOLOGIE`, etc. | Large multi-stack archive with high card counts and larger 832x624 stacks. |
 | `canaries/collaboration/groupware.sit` | `Spell - the myth`, `digital watch`, etc. | Multi-stack archive with graphical prototypes and scripted groupware examples. |
 
+## ROMs
+
+The `roms/` section records manifest-only ROM fixtures for StackImport ROM-mode
+acceptance tests. ROM bytes are not committed. Populate local copies from an
+independently obtained source such as:
+
+```text
+https://www.macintoshrepository.org/7038-all-macintosh-roms-68k-ppc-
+```
+
+Only Old World ROMs already validated by
+`~/d/mac-rom-atlas/atlas/maps/supermario-rom-analysis/roms.tsv` are listed in
+`roms/manifest.tsv`. Verify size, CRC32, and SHA-256 before using local ROM bytes
+in test runs.
+
 ## Expected Use
 
 Extract the canaries into a parallel local tree:
